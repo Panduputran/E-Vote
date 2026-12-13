@@ -1,0 +1,180 @@
+@import "./styles/theme.css";
+
+@layer base {
+  html {
+    font-size: 14.5px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Form control color schemes explicitly scoped to active app theme */
+  input, select, textarea {
+    color-scheme: light;
+  }
+
+  .dark input,
+  [data-theme='dark'] input,
+  .dark textarea,
+  [data-theme='dark'] textarea {
+    color-scheme: dark;
+  }
+
+  /* Prevent Chromium from discoloring autofilled inputs in light & dark mode */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset !important;
+    -webkit-text-fill-color: var(--color-ink) !important;
+    caret-color: var(--color-ink) !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  select option {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .dark select,
+  [data-theme='dark'] select {
+    color-scheme: dark;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .dark select option,
+  [data-theme='dark'] select option {
+    background-color: #111824;
+    color: #F8FAFC;
+  }
+}
+
+.bordero-progress-sweep {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  animation: bordero-progress-sweep 1.35s ease-in-out infinite;
+}
+
+@keyframes bordero-progress-sweep {
+  to { left: 100%; }
+}
+
+@keyframes saas-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes saas-tab-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes saas-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975) translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes skeleton-wave {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.saas-page-enter {
+  animation: saas-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.saas-tab-enter {
+  animation: saas-tab-fade 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.saas-popover-enter {
+  animation: saas-pop-in 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #eef2f6 20%,
+    #e2e8f0 50%,
+    #eef2f6 80%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-wave 1.6s linear infinite;
+}
+
+.skeleton-shimmer-on-brand {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14) 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.14) 80%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-wave 1.6s linear infinite;
+}
+
+.dark .skeleton-shimmer,
+[data-theme='dark'] .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.72) 20%,
+    rgba(51, 65, 85, 0.96) 50%,
+    rgba(30, 41, 59, 0.72) 80%
+  );
+  background-size: 220% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .skeleton-shimmer-on-brand {
+    animation: none;
+  }
+}
